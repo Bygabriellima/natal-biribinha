@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B1446">
+<title>Biribinha, uma história de Natal</title>
+<meta name="claude:search" content="História de Natal animada e interativa, em português. Uma cidade nevada à noite, um casal em desenho de papel recortado e quatro joguinhos: acender casas, pegar presentes, enfeitar a árvore e ligar estrelas. Termina com uma surpresa no céu e uma carta. Lembra um especial de Natal em desenho animado.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4l12 32 34 2-27 21 9 33-28-19-28 19 9-33L4 38l34-2z' fill='%23FFB84D'/></svg>">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main id="app">
+  <svg id="mundo" preserveAspectRatio="xMidYMax slice"></svg>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="legenda" aria-live="polite"></div>
+  <div id="painel"></div>
+  <div id="hud" hidden></div>
+  <svg id="iris" aria-hidden="true"><circle fill="none" stroke="#FF6F59"/><circle fill="none" stroke="#1B1446"/></svg>
+  <button id="som" aria-label="Desligar o som" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mudo" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

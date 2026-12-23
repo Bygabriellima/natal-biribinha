@@ -1,0 +1,14 @@
+import { registrar, ir, medir, estado } from './palco.js';
+import { CENAS } from './cenas.js';
+import { NOVAS } from './cenas2.js';
+import { MAIS } from './cenas3.js';
+import { carregar, mudo } from './audio.js';
+const TODAS = { ...CENAS, ...NOVAS, ...MAIS }; registrar(TODAS); medir(); carregar();
+const b = document.getElementById('som');
+b.addEventListener('click', () => { const m = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', m); b.setAttribute('aria-label', m ? 'Ligar o som' : 'Desligar o som'); mudo(m); });
+document.addEventListener('visibilitychange', () => mudo(document.hidden || b.getAttribute('aria-pressed') === 'true'));
+document.addEventListener('contextmenu', e => e.preventDefault());
+if (import.meta.env.DEV) import('gsap').then(m => { window.gsap = m.default; window.irDev = ir; });
+const teste = import.meta.env.DEV && location.hash.slice(1);
+if (teste && !estado.enfeites.length) estado.enfeites = [[0, -60, -120], [1, 50, -90], [2, 0, -200], [3, -90, -60], [4, 100, -60], [5, 30, -290], [6, -30, -330], [0, 60, -190], [2, -10, -80]].map(([t, x, y]) => ({ t, x, y }));
+ir(TODAS[teste] ? teste : 'capa');
